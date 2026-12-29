@@ -397,7 +397,7 @@ SELECT
     ROUND(AVG(p.rating), 2) AS 'Avaliação Média',
     COUNT(DISTINCT s.idSeller) AS 'Vendedores Ativos'
 FROM products p
-INNER JOIN productOrder po ON p.idProduct = po.idOrder
+INNER JOIN productOrder po ON p.idProduct = po.idProduct
 INNER JOIN orders o ON po.idOrder = o.idOrder
 INNER JOIN productSeller ps ON p.idProduct = ps.idProduct
 INNER JOIN sellers s ON ps.idSeller = s.idSeller
