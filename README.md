@@ -1,57 +1,64 @@
-# 🚀 Modelo Lógico de Banco de Dados SQL para E-commerce
+# Modelo lógico de banco de dados SQL para e-commerce
 
-<div align="center">
-
-### 📊 Status do Projeto
-
-![Status](https://img.shields.io/badge/status-concluído-green) 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-
-### 💾 Databases
-
+![Status](https://img.shields.io/badge/status-concluído-green)
 ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white)
 
+Modelagem lógica completa de um banco de dados MySQL para um sistema de e-commerce: criação das tabelas, dados de teste e consultas analíticas respondendo perguntas de negócio. O modelo trata clientes pessoa física e jurídica de forma separada, múltiplas formas de pagamento por pedido e rastreamento de entregas.
 
-</div>
+## Estrutura do modelo
 
+São **15 tabelas**, organizadas assim:
 
-## Descrição do Projeto
-Este projeto consiste na modelagem lógica de um banco de dados em SQL para um sistema de e-commerce, contemplando entidades como ***clientes***, ***produtos***, ***pedidos***, ***pagamentos***, ***entregas***, ***fornecedores*** e ***vendedores.*** O modelo foi desenvolvido para atender aos requisitos de um cenário de e-commerce completo, incluindo a diferenciação entre clientes PJ e PF, múltiplas formas de pagamento e rastreamento de entregas.
+**Clientes e endereços**
+- `clients` — cadastro base, com tipo PF/PJ
+- `clientPF` / `clientPJ` — dados específicos de cada tipo (CPF, CNPJ, razão social)
+- `addresses` — endereços do cliente (residencial, comercial, entrega)
 
-## Perguntas Respondidas pelo projeto elaborado:
+**Catálogo e parceiros**
+- `products` — produtos, categoria, preço e avaliação
+- `suppliers` — fornecedores
+- `sellers` — vendedores (PF ou PJ)
+- `productStorage` — estoque
 
->- *Qual o perfil de gastos dos clientes?*
+**Operação**
+- `orders` — pedidos e status
+- `payments` — pagamentos (um pedido pode ter várias formas de pagamento)
+- `deliveries` — entregas e rastreamento
 
->- *Quais empresas (PJ) são nossos melhores clientes?* 
+**Relacionamentos (N:N)**
+- `productSupplier`, `productSeller`, `productOrder`, `storageLocation`
 
->- *Qual a situação completa dos pedidos em andamento?*
+## Perguntas que as consultas respondem
 
->- *Qual a rentabilidade dos produtos por fornecedor?*
+O final do script traz consultas analíticas prontas, entre elas:
 
->- *Existe sobreposição entre vendedores e fornecedores?*
+- Qual o perfil de gastos dos clientes (com desconto hipotético)?
+- Quais empresas (PJ) fizeram pedidos acima de R$ 2.000?
+- Qual a situação completa dos pedidos, com produtos, clientes e entregas?
+- Qual a margem de lucro por fornecedor e produto?
+- Existe sobreposição entre vendedores e fornecedores?
+- Quais categorias têm melhor performance de vendas?
+- Como o status de pagamento se relaciona com o status e o prazo de entrega?
+- Quais clientes usam múltiplas formas de pagamento?
 
->- *Quais categorias têm melhor performance de vendas?*
+## Como reproduzir
 
->- *Como o status de pagamento impacta as entregas?*
+1. Tenha um MySQL 8 rodando (local ou em contêiner).
+2. Execute o script inteiro — ele cria o banco `ecommerce`, as tabelas, insere os dados de teste e roda as consultas:
 
->- *Quais clientes usam múltiplas formas de pagamento?*
+```bash
+mysql -u seu_usuario -p < project-ecommerce.sql
+```
 
-<br/> 
+3. Para explorar, conecte no banco `ecommerce` e rode as consultas do final do arquivo uma a uma.
 
+> Os dados inseridos são fictícios, apenas para demonstrar o modelo e as consultas.
 
+## Tecnologias
 
-<div align="center">
+- MySQL (DDL, DML, joins, agregações, subconsultas e `UNION`)
 
-  
-⭐️ ***Se este projeto te ajudou, deixe uma estrela!*** ⭐️
+## Autor
 
-<br/> 
-<div align="center">
-
-##### 🤝 Contribuindo
-##### 💡 Ideias são bem-vindas!
-##### 🐛 Reporte bugs
-##### 🔧 Faça pull requests
-
-#### 📞 Contato
-##### 📧 Email: g3orgebs@gmail.com
+George Barros — economista e analista de dados.
+📧 g3orgebs@gmail.com
